@@ -1,0 +1,34 @@
+today_task:
+  plan: ruby_plan
+  resource_unit: ruby_variables
+  scheduled_for: <%= Date.current %>
+  duration_minutes: 30
+  state: "pending"
+
+overdue_task:
+  plan: ruby_plan
+  resource_unit: ruby_methods
+  scheduled_for: <%= 2.days.ago %>
+  duration_minutes: 45
+  state: "pending"
+
+completed_task:
+  plan: rails_plan
+  resource_unit: rails_mvc
+  scheduled_for: <%= Date.current %>
+  duration_minutes: 60
+  state: "done"
+
+future_task:
+  plan: rails_plan
+  resource_unit: rails_routes
+  scheduled_for: <%= 3.days.from_now %>
+  duration_minutes: 45
+  state: "pending"
+
+skipped_task:
+  plan: js_plan
+  resource_unit: js_variables
+  scheduled_for: <%= 1.day.ago %>
+  duration_minutes: 25
+  state: "skipped"

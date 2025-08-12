@@ -1,0 +1,14 @@
+ruby_basics:
+  title: "Ruby Basics Course"
+  external_url: "https://example.com/ruby-basics"
+  track: ruby_track
+
+rails_guide:
+  title: "Rails Getting Started"
+  external_url: "https://guides.rubyonrails.org/getting_started.html"
+  track: rails_track
+
+js_fundamentals:
+  title: "JavaScript Fundamentals"
+  external_url: "https://example.com/js-fundamentals"
+  track: javascript_track

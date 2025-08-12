@@ -1,0 +1,29 @@
+<%= turbo_stream.replace "unit_#{@resource_unit.id}" do %>
+  <div id="unit_<%= @resource_unit.id %>" class="flex items-center p-3 bg-gray-50 rounded-md">
+    <%= button_to toggle_completion_resource_unit_path(@resource_unit),
+        method: :patch,
+        remote: true,
+        class: "flex-shrink-0 mr-3 #{@resource_unit.completed? ? 'text-green-600' : 'text-gray-400'} hover:text-green-700 focus:outline-none",
+        data: { turbo_method: :patch } do %>
+      <% if @resource_unit.completed? %>
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg>
+      <% else %>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+        </svg>
+      <% end %>
+    <% end %>
+    <div class="flex-1">
+      <span class="<%= @resource_unit.completed? ? 'line-through text-gray-500' : 'text-gray-900' %>">
+        <%= @resource_unit.title %>
+      </span>
+      <% if @resource_unit.completed? && @resource_unit.completed_at %>
+        <span class="ml-2 text-xs text-gray-400">
+          completed <%= time_ago_in_words(@resource_unit.completed_at) %> ago
+        </span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

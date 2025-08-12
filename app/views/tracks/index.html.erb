@@ -1,0 +1,62 @@
+<% content_for :title, "Tracks - Course Tracker" %>
+
+<div class="px-4 py-6 sm:px-0">
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <h1 class="text-3xl font-bold text-gray-900">Course Tracks</h1>
+      <p class="mt-2 text-sm text-gray-700">Track your progress through different hobby courses.</p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <%= link_to "New Track", new_track_path, class: "inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" %>
+    </div>
+  </div>
+
+  <% if @tracks.any? %>
+    <div class="mt-8 flow-root">
+      <!-- Active Tracks -->
+      <% if @active_tracks.any? %>
+        <div class="mb-8">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Active Tracks</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% @active_tracks.each do |track| %>
+              <%= render 'track_card', track: track %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Paused Tracks -->
+      <% if @paused_tracks.any? %>
+        <div class="mb-8">
+          <h2 class="text-lg font-semibold text-gray-600 mb-4">Paused Tracks</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% @paused_tracks.each do |track| %>
+              <%= render 'track_card', track: track %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Archived Tracks -->
+      <% if @archived_tracks.any? %>
+        <div class="mb-8">
+          <h2 class="text-lg font-semibold text-gray-500 mb-4">Archived Tracks</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% @archived_tracks.each do |track| %>
+              <%= render 'track_card', track: track %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <!-- Empty State -->
+    <div class="text-center py-12">
+      <h3 class="mt-2 text-sm font-medium text-gray-900">No tracks yet</h3>
+      <p class="mt-1 text-sm text-gray-500">Get started by creating your first learning track.</p>
+      <div class="mt-6">
+        <%= link_to "Create Track", new_track_path, class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+      </div>
+    </div>
+  <% end %>
+</div>

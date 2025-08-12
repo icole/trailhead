@@ -1,0 +1,29 @@
+ruby_variables:
+  title: "Variables and Data Types"
+  duration_minutes: 30
+  resource: ruby_basics
+  position: 1
+
+ruby_methods:
+  title: "Methods and Functions"
+  duration_minutes: 45
+  resource: ruby_basics
+  position: 2
+
+rails_mvc:
+  title: "Understanding MVC"
+  duration_minutes: 60
+  resource: rails_guide
+  position: 1
+
+rails_routes:
+  title: "Routes and Controllers"
+  duration_minutes: 45
+  resource: rails_guide
+  position: 2
+
+js_variables:
+  title: "JavaScript Variables"
+  duration_minutes: 25
+  resource: js_fundamentals
+  position: 1

@@ -1,0 +1,55 @@
+<% content_for :title, "Edit #{@track.name} - Trailhead" %>
+
+<div class="px-4 py-6 sm:px-0">
+  <div class="max-w-md mx-auto bg-white rounded-lg shadow p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Edit Track</h1>
+
+    <%= form_with model: @track, local: true, class: "space-y-4" do |form| %>
+      <% if @track.errors.any? %>
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+          <ul>
+            <% @track.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div>
+        <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :name, class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
+      </div>
+
+      <div>
+        <%= form.label :status, class: "block text-sm font-medium text-gray-700" %>
+        <%= form.select :status,
+            options_for_select([
+              ['Active', 'active'],
+              ['Paused', 'paused'],
+              ['Archived', 'archived']
+            ], @track.status),
+            {},
+            { class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" } %>
+      </div>
+
+      <div>
+        <%= form.label :notes, class: "block text-sm font-medium text-gray-700" %>
+        <%= form.text_area :notes, rows: 3, class: "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" %>
+      </div>
+
+      <div class="flex justify-end space-x-3">
+        <%= link_to "Cancel", @track, class: "bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+        <%= form.submit "Update Track", class: "bg-indigo-600 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+      </div>
+    <% end %>
+
+    <div class="mt-8 pt-6 border-t border-gray-200">
+      <%= link_to "Delete Track", @track,
+          data: {
+            turbo_method: :delete,
+            turbo_confirm: "Are you sure? This will delete all courses and tasks associated with this track."
+          },
+          class: "text-sm text-red-600 hover:text-red-900" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<% content_for :title, "#{@track.name} - Course Tracker" %>
+
+<div class="px-4 py-6 sm:px-0">
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <h1 class="text-3xl font-bold text-gray-900"><%= @track.name %></h1>
+      <p class="mt-2 text-sm text-gray-700">
+        Status: <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%=
+          case @track.status
+          when 'active'
+            'bg-green-100 text-green-800'
+          when 'paused'
+            'bg-yellow-100 text-yellow-800'
+          when 'archived'
+            'bg-gray-100 text-gray-800'
+          end
+        %>"><%= @track.status.capitalize %></span>
+        • Progress: <%= @track.progress_percentage %>% (<%= @track.completed_units_count %>/<%= @track.total_units_count %> tasks)
+      </p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none space-x-3">
+      <%= link_to "Add Course", new_track_resource_path(@track), class: "inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" %>
+      <%= link_to "Edit", edit_track_path(@track), class: "inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" %>
+    </div>
+  </div>
+
+  <% if @track.notes.present? %>
+    <div class="mt-4 bg-gray-50 p-4 rounded-md">
+      <p class="text-sm text-gray-700"><%= simple_format(@track.notes) %></p>
+    </div>
+  <% end %>
+
+  <!-- Progress Bar -->
+  <% if @track.total_units_count > 0 %>
+    <div class="mt-6">
+      <div class="bg-gray-200 rounded-full h-2">
+        <div class="bg-green-600 h-2 rounded-full" style="width: <%= @track.progress_percentage %>%"></div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Courses -->
+  <div class="mt-8">
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Courses</h2>
+    <% if @resources.any? %>
+      <div class="space-y-6">
+        <% @resources.each do |resource| %>
+          <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-medium text-gray-900"><%= resource.title %></h3>
+                <div class="text-sm text-gray-500">
+                  <%= resource.progress_percentage %>% complete
+                  (<%= resource.completed_units_count %>/<%= resource.units_count %>)
+                </div>
+              </div>
+
+              <% if resource.units_count > 0 %>
+                <div class="mb-4">
+                  <div class="bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: <%= resource.progress_percentage %>%"></div>
+                  </div>
+                </div>
+              <% end %>
+
+              <% if resource.resource_units.any? %>
+                <div class="space-y-2">
+                  <% resource.resource_units.each do |unit| %>
+                    <div id="unit_<%= unit.id %>" class="flex items-center p-3 bg-gray-50 rounded-md">
+                      <%= button_to toggle_completion_resource_unit_path(unit),
+                          method: :patch,
+                          remote: true,
+                          class: "flex-shrink-0 mr-3 #{unit.completed? ? 'text-green-600' : 'text-gray-400'} hover:text-green-700 focus:outline-none",
+                          data: { turbo_method: :patch } do %>
+                        <% if unit.completed? %>
+                          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                          </svg>
+                        <% else %>
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                          </svg>
+                        <% end %>
+                      <% end %>
+                      <div class="flex-1">
+                        <span class="<%= unit.completed? ? 'line-through text-gray-500' : 'text-gray-900' %>">
+                          <%= unit.title %>
+                        </span>
+                        <% if unit.completed? && unit.completed_at %>
+                          <span class="ml-2 text-xs text-gray-400">
+                            completed <%= time_ago_in_words(unit.completed_at) %> ago
+                          </span>
+                        <% end %>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <p class="text-gray-500 text-sm">No tasks yet. <%= link_to "Edit course", [@track, resource], class: "text-indigo-600 hover:text-indigo-500" %> to add tasks.</p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12 bg-white rounded-lg shadow">
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No courses yet</h3>
+        <p class="mt-1 text-sm text-gray-500">Get started by adding a course to this track.</p>
+        <div class="mt-6">
+          <%= link_to "Add Course", new_track_resource_path(@track), class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

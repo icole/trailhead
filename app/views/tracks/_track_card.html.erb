@@ -1,0 +1,47 @@
+<%= link_to track, class: "block group bg-white p-6 rounded-lg shadow hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-shadow" do %>
+  <div class="relative">
+    <div>
+      <span class="rounded-lg inline-flex p-3 <%=
+        case track.status
+        when 'active'
+          'bg-green-50 text-green-700 ring-4 ring-white'
+        when 'paused'
+          'bg-yellow-50 text-yellow-700 ring-4 ring-white'
+        when 'archived'
+          'bg-gray-50 text-gray-700 ring-4 ring-white'
+        end
+      %>">
+        <%=
+          case track.status
+          when 'active'
+            '🎯'
+          when 'paused'
+            '⏸️'
+          when 'archived'
+            '📦'
+          end
+        %>
+      </span>
+    </div>
+    <div class="mt-8">
+      <h3 class="text-lg font-medium text-gray-900">
+        <%= track.name %>
+      </h3>
+      <p class="mt-2 text-sm text-gray-500">
+        <%= pluralize(track.resources.count, 'course') %>
+        <% if track.total_units_count > 0 %>
+          • <%= pluralize(track.total_units_count, 'task') %>
+          • <%= track.progress_percentage %>% complete
+        <% end %>
+      </p>
+      <% if track.notes.present? %>
+        <p class="mt-2 text-sm text-gray-700 line-clamp-2"><%= truncate(track.notes, length: 100) %></p>
+      <% end %>
+    </div>
+    <span class="absolute top-0 right-0 text-gray-300 group-hover:text-gray-400" aria-hidden="true">
+      <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+        <path d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586l-4.293 4.293Z"/>
+      </svg>
+    </span>
+  </div>
+<% end %>

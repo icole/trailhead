@@ -1,0 +1,17 @@
+completed_ruby_variables:
+  track: ruby_track
+  event_type: "completed_task"
+  minutes: 30
+  completed_at: <%= Time.current.beginning_of_day + 2.hours %>
+
+completed_rails_mvc:
+  track: rails_track
+  event_type: "completed_task"
+  minutes: 60
+  completed_at: <%= Time.current.beginning_of_day + 4.hours %>
+
+yesterday_progress:
+  track: ruby_track
+  event_type: "completed_task"
+  minutes: 45
+  completed_at: <%= 1.day.ago.beginning_of_day + 3.hours %>

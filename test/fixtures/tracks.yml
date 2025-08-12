@@ -1,0 +1,11 @@
+ruby_track:
+  name: "Ruby Programming"
+  user: one
+
+rails_track:
+  name: "Ruby on Rails"
+  user: one
+
+javascript_track:
+  name: "JavaScript Fundamentals"
+  user: two

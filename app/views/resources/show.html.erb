@@ -1,0 +1,136 @@
+<% content_for :title, "#{@resource.title} - Course Tracker" %>
+
+<div class="px-4 py-6 sm:px-0">
+  <div class="sm:flex sm:items-center">
+    <div class="sm:flex-auto">
+      <nav class="flex" aria-label="Breadcrumb">
+        <ol role="list" class="flex items-center space-x-2">
+          <li>
+            <%= link_to @track.name, @track, class: "text-indigo-600 hover:text-indigo-500" %>
+          </li>
+          <li class="flex">
+            <span class="text-gray-400">/</span>
+          </li>
+          <li>
+            <span class="text-gray-500"><%= @resource.title %></span>
+          </li>
+        </ol>
+      </nav>
+      <h1 class="text-3xl font-bold text-gray-900 mt-2"><%= @resource.title %></h1>
+      <% if @resource.provider.present? %>
+        <p class="mt-1 text-sm text-gray-600">by <%= @resource.provider %></p>
+      <% end %>
+      <p class="mt-2 text-sm text-gray-600">
+        Progress: <%= @resource.progress_percentage %>%
+        (<%= @resource.completed_units_count %>/<%= @resource.units_count %> tasks completed)
+      </p>
+    </div>
+    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none space-x-3">
+      <%= link_to "Edit Course", edit_track_resource_path(@track, @resource), class: "inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" %>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <% if @resource.units_count > 0 %>
+    <div class="mt-6">
+      <div class="bg-gray-200 rounded-full h-2">
+        <div class="bg-blue-600 h-2 rounded-full" style="width: <%= @resource.progress_percentage %>%"></div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Course Tasks -->
+  <div class="mt-8">
+    <div class="bg-white shadow rounded-lg">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-medium text-gray-900">Course Tasks</h2>
+        <p class="mt-1 text-sm text-gray-600">
+          <%= pluralize(@resource_units.count, 'task') %>
+          <% if @resource.total_duration > 0 %>
+            • <%= @resource.total_duration %> minutes total
+          <% end %>
+        </p>
+      </div>
+      <div class="px-6 py-4">
+        <% if @resource_units.any? %>
+          <div class="space-y-3">
+            <% @resource_units.each do |unit| %>
+              <div id="unit_<%= unit.id %>" class="flex items-center p-3 bg-gray-50 rounded-md">
+                <%= button_to toggle_completion_resource_unit_path(unit),
+                    method: :patch,
+                    remote: true,
+                    class: "flex-shrink-0 mr-3 #{unit.completed? ? 'text-green-600' : 'text-gray-400'} hover:text-green-700 focus:outline-none",
+                    data: { turbo_method: :patch } do %>
+                  <% if unit.completed? %>
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                  <% else %>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+                    </svg>
+                  <% end %>
+                <% end %>
+                <div class="flex-1 flex items-center justify-between">
+                  <div>
+                    <span class="<%= unit.completed? ? 'line-through text-gray-500' : 'text-gray-900' %> font-medium">
+                      <%= unit.title %>
+                    </span>
+                    <% if unit.completed? && unit.completed_at %>
+                      <span class="ml-2 text-xs text-gray-400">
+                        completed <%= time_ago_in_words(unit.completed_at) %> ago
+                      </span>
+                    <% end %>
+                  </div>
+                  <div class="text-xs text-gray-500">
+                    <% if unit.duration_minutes %>
+                      <%= unit.duration_minutes %> min
+                    <% end %>
+                    <% unless unit.required? %>
+                      • Optional
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-500 text-center py-8">No tasks added yet. Edit this course to add tasks.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Course Info -->
+  <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Notes -->
+    <% if @resource.notes.present? %>
+      <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900">Notes</h3>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-sm text-gray-700"><%= simple_format(@resource.notes) %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- External Link -->
+    <% if @resource.external_url.present? %>
+      <div class="bg-white shadow rounded-lg">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900">External Link</h3>
+        </div>
+        <div class="px-6 py-4">
+          <%= link_to @resource.external_url, target: "_blank", class: "inline-flex items-center text-sm text-indigo-600 hover:text-indigo-500" do %>
+            View Course
+            <svg class="ml-1 w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"></path>
+              <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"></path>
+            </svg>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

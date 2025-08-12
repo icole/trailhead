@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+
+puts "🗄️  Setting up fresh Course Tracker database..."
+
+# Drop and recreate database
+system("rails db:drop")
+system("rails db:create")
+
+# Run the consolidated migration
+system("rails db:migrate")
+
+# Seed with sample data
+system("rails db:seed")
+
+puts "✅ Database setup complete!"
+puts ""
+puts "🚀 Ready to start:"
+puts "   rails server"
+puts ""
+puts "🔑 Login credentials:"
+puts "   Email: test@example.com"
+puts "   Password: password123"
