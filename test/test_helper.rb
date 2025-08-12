@@ -24,16 +24,16 @@ class ActionDispatch::IntegrationTest
   def sign_in(user)
     user_session = user.sessions.create!
     Current.session = user_session
-    
+
     # For integration tests, properly set the cookie
-    post session_path, params: { 
-      email_address: user.email_address, 
-      password: 'password' 
+    post session_path, params: {
+      email_address: user.email_address,
+      password: "password"
     }
-    
+
     user_session
   end
-  
+
   def sign_out
     delete session_path if Current.session
     Current.session = nil

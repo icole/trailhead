@@ -21,7 +21,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create resource with URL" do
-    assert_difference('Resource.count') do
+    assert_difference("Resource.count") do
       post track_resources_url(@track), params: {
         resource: {
           title: "New Resource",
@@ -32,7 +32,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to track_resource_url(@track, Resource.last)
-    
+
     new_resource = Resource.last
     assert_equal @track, new_resource.track
     assert_equal "New Resource", new_resource.title
@@ -40,9 +40,9 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create resource with course outline" do
     course_outline = "1. Introduction (30 min)\n2. Basic Concepts (45 min)\n3. Advanced Topics (60 min)"
-    
-    assert_difference('Resource.count') do
-      assert_difference('ResourceUnit.count', 3) do
+
+    assert_difference("Resource.count") do
+      assert_difference("ResourceUnit.count", 3) do
         post track_resources_url(@track), params: {
           resource: {
             title: "Course with Units",
@@ -56,7 +56,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
 
     new_resource = Resource.last
     assert_equal 3, new_resource.resource_units.count
-    
+
     # Check units were created correctly
     units = new_resource.resource_units.order(:order_index)
     assert_equal "Introduction", units[0].title
@@ -67,7 +67,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
 
   test "should preview import" do
     course_outline = "1. Lesson One (30 min)\n2. Lesson Two (45 min)"
-    
+
     post import_preview_track_resources_url(@track), params: {
       resource: {
         title: "Preview Resource",
@@ -75,13 +75,13 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
         default_duration: 30
       }
     }, as: :json
-    
+
     assert_response :success
-    
+
     response_data = JSON.parse(@response.body)
-    assert_equal 2, response_data['units'].length
-    assert_equal "Lesson One", response_data['units'][0]['title']
-    assert_equal 30, response_data['units'][0]['duration_minutes']
+    assert_equal 2, response_data["units"].length
+    assert_equal "Lesson One", response_data["units"][0]["title"]
+    assert_equal 30, response_data["units"][0]["duration_minutes"]
   end
 
   test "should show resource" do
@@ -93,7 +93,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   test "should show resource units" do
     get track_resource_url(@track, @resource)
     assert_response :success
-    
+
     @resource.resource_units.each do |unit|
       assert_select "text()", /#{unit.title}/
     end
@@ -121,7 +121,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy resource" do
-    assert_difference('Resource.count', -1) do
+    assert_difference("Resource.count", -1) do
       delete track_resource_url(@track, @resource)
     end
 
@@ -131,8 +131,8 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   test "should destroy resource units when resource is destroyed" do
     unit_count = @resource.resource_units.count
     assert unit_count > 0
-    
-    assert_difference('ResourceUnit.count', -unit_count) do
+
+    assert_difference("ResourceUnit.count", -unit_count) do
       delete track_resource_url(@track, @resource)
     end
   end
@@ -140,13 +140,13 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   test "should not access other user's resources" do
     other_track = tracks(:javascript_track)
     other_resource = resources(:js_fundamentals)
-    
+
     get track_resource_url(other_track, other_resource)
     assert_response :not_found
   end
 
   test "should validate required fields" do
-    assert_no_difference('Resource.count') do
+    assert_no_difference("Resource.count") do
       post track_resources_url(@track), params: {
         resource: {
           title: "",
@@ -160,7 +160,7 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should handle empty course outline gracefully" do
-    assert_difference('Resource.count') do
+    assert_difference("Resource.count") do
       post track_resources_url(@track), params: {
         resource: {
           title: "Resource without units",
@@ -190,11 +190,10 @@ class ResourcesControllerTest < ActionDispatch::IntegrationTest
           default_duration: 30
         }
       }, as: :json
-      
+
       assert_response :success
       response_data = JSON.parse(@response.body)
-      assert response_data['units'].length > 0
+      assert response_data["units"].length > 0
     end
   end
-
 end

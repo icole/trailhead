@@ -2,7 +2,7 @@ module SessionsHelper
   def sign_in(user)
     user_session = user.sessions.create!
     Current.session = user_session
-    
+
     # For integration tests - just set Current.session
     # The authentication module will handle the rest
     user_session

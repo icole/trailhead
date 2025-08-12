@@ -47,8 +47,8 @@ class ResourceTest < ActiveSupport::TestCase
     resource = resources(:ruby_basics)
     unit_count = resource.resource_units.count
     assert unit_count > 0
-    
-    assert_difference 'ResourceUnit.count', -unit_count do
+
+    assert_difference "ResourceUnit.count", -unit_count do
       resource.destroy
     end
   end
@@ -58,11 +58,11 @@ class ResourceTest < ActiveSupport::TestCase
       title: "Test Course",
       track: tracks(:ruby_track)
     )
-    
+
     # Test the course outline parsing
     outline = "1. Introduction (30 min)\n2. Variables and Types (45 min)\n3. Control Flow (60 min)"
     units = resource.parse_course_outline(outline)
-    
+
     assert_equal 3, units.length
     assert_equal "Introduction", units[0][:title]
     assert_equal 30, units[0][:duration_minutes]

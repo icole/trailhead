@@ -50,8 +50,8 @@ class TrackTest < ActiveSupport::TestCase
     track = tracks(:ruby_track)
     resource_count = track.resources.count
     assert resource_count > 0
-    
-    assert_difference 'Resource.count', -resource_count do
+
+    assert_difference "Resource.count", -resource_count do
       track.destroy
     end
   end
@@ -59,11 +59,11 @@ class TrackTest < ActiveSupport::TestCase
   test "should scope by user" do
     user_one_tracks = Track.where(user: users(:one))
     user_two_tracks = Track.where(user: users(:two))
-    
+
     assert user_one_tracks.include?(tracks(:ruby_track))
     assert user_one_tracks.include?(tracks(:rails_track))
     assert_not user_one_tracks.include?(tracks(:javascript_track))
-    
+
     assert user_two_tracks.include?(tracks(:javascript_track))
     assert_not user_two_tracks.include?(tracks(:ruby_track))
   end

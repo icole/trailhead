@@ -16,10 +16,10 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   test "should show user's tracks only" do
     get tracks_url
     assert_response :success
-    
+
     # Should show user's tracks
     assert_select "h3", @track.name
-    
+
     # Should not show other user's tracks
     other_track = tracks(:javascript_track)
     assert_select "h3", { text: other_track.title, count: 0 }
@@ -32,29 +32,29 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create track" do
-    assert_difference('Track.count') do
-      post tracks_url, params: { 
-        track: { 
-          name: "New Track", 
-          notes: "A new learning track" 
-        } 
+    assert_difference("Track.count") do
+      post tracks_url, params: {
+        track: {
+          name: "New Track",
+          notes: "A new learning track"
+        }
       }
     end
 
     assert_redirected_to track_url(Track.last)
-    
+
     new_track = Track.last
     assert_equal @user, new_track.user
     assert_equal "New Track", new_track.name
   end
 
   test "should not create track with invalid params" do
-    assert_no_difference('Track.count') do
-      post tracks_url, params: { 
-        track: { 
-          name: "", 
-          notes: "Missing name" 
-        } 
+    assert_no_difference("Track.count") do
+      post tracks_url, params: {
+        track: {
+          name: "",
+          notes: "Missing name"
+        }
       }
     end
 
@@ -83,11 +83,11 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update track" do
-    patch track_url(@track), params: { 
-      track: { 
-        name: "Updated Track", 
-        notes: "Updated notes" 
-      } 
+    patch track_url(@track), params: {
+      track: {
+        name: "Updated Track",
+        notes: "Updated notes"
+      }
     }
     assert_redirected_to track_url(@track)
 
@@ -97,21 +97,21 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update track with invalid params" do
-    patch track_url(@track), params: { 
-      track: { 
-        name: "", 
-        notes: "Empty name" 
-      } 
+    patch track_url(@track), params: {
+      track: {
+        name: "",
+        notes: "Empty name"
+      }
     }
     assert_response :unprocessable_entity
     assert_select ".field_with_errors input[name='track[name]']"
-    
+
     @track.reload
     assert_not_equal "", @track.name
   end
 
   test "should destroy track" do
-    assert_difference('Track.count', -1) do
+    assert_difference("Track.count", -1) do
       delete track_url(@track)
     end
 
@@ -120,11 +120,11 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
 
   test "should not destroy other user's track" do
     other_track = tracks(:javascript_track)
-    
-    assert_no_difference('Track.count') do
+
+    assert_no_difference("Track.count") do
       delete track_url(other_track)
     end
-    
+
     assert_response :not_found
   end
 
@@ -137,7 +137,7 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   test "should show track's resources" do
     get track_url(@track)
     assert_response :success
-    
+
     @track.resources.each do |resource|
       assert_select "text()", /#{resource.title}/
     end
@@ -146,11 +146,10 @@ class TracksControllerTest < ActionDispatch::IntegrationTest
   test "should show track's progress" do
     get track_url(@track)
     assert_response :success
-    
+
     # Should show progress information if available
     if @track.progress_events.any?
       assert_select ".progress" # or whatever class shows progress
     end
   end
-
 end

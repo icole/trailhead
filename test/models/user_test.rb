@@ -49,8 +49,8 @@ class UserTest < ActiveSupport::TestCase
     user = users(:one)
     track_count = user.tracks.count
     assert track_count > 0
-    
-    assert_difference 'Track.count', -track_count do
+
+    assert_difference "Track.count", -track_count do
       user.destroy
     end
   end
